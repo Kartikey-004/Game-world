@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Gaming Hub</title>
+  <style>
+    :root {
+      --bg-dark: #0f0f0f;
+      --bg-light: #f9f9f9;
+      --text-dark: #fff;
+      --text-light: #000;
+      --primary-color: #5f27cd;
+      --accent-color: #34ffff;
+      --card-bg: #1a1a1a;
+      --hover-bg: #222;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    body.light-mode {
+      background: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    /* Navbar */
+    header {
+      background: black;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ff0000;
+    }
+
+    .nav-links a.active {
+      color: var(--primary-color);
+      font-weight: bold;
+    }
+
+    /* Mobile menu */
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: black;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        text-align: right;
+        padding: 1rem;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Slideshow Background */
+    .about-wrapper {
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .slideshow-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      animation: fadeSlide 15s infinite;
+    }
+
+    /* ✅ Only changed here: now using local images */
+    .slide1 { background-image: url('image/slide5.jpg'); animation-delay: 0s; }
+    .slide2 { background-image: url('image/slide6.jpg'); animation-delay: 5s; }
+    .slide3 { background-image: url('image/slide7.jpg'); animation-delay: 10s; }
+
+    @keyframes fadeSlide {
+      0%, 100% { opacity: 0; }
+      10%, 30% { opacity: 1; }
+      40%, 90% { opacity: 0; }
+    }
+
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    /* About Content */
+    .about-section {
+      max-width: 900px;
+      padding: 2rem;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.6);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      color: white;
+      text-align: center;
+    }
+
+    .about-section h1 {
+      font-size: 2.5rem;
+      color: var(--accent-color);
+      text-shadow: 0 0 8px var(--accent-color);
+      margin-bottom: 1rem;
+    }
+
+    .about-section p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #222;
+      color: white;
+    }
+
+    /* Dark/Light Toggle Button */
+    .mode-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary-color);
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      transition: transform 0.2s;
+      z-index: 2000;
+    }
+
+    .mode-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 600px) {
+      .about-section {
+        padding: 1rem;
+      }
+      .about-section h1 {
+        font-size: 2rem;
+      }
+      .about-section p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">
+        <a href="index.html" style="color: var(--accent-color); font-weight: bold; font-size: 1.2rem; text-decoration: none;">Gaming Hub</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <span class="menu-toggle">&#9776;</span>
+    </nav>
+  </header>
+
+  <div class="about-wrapper">
+    <div class="slideshow-bg">
+      <div class="slide slide1"></div>
+      <div class="slide slide2"></div>
+      <div class="slide slide3"></div>
+    </div>
+    <div class="overlay"></div>
+
+    <section class="about-section">
+      <h1>About Gaming Hub</h1>
+      <p>
+        Gaming Hub is your one-stop platform to discover, explore, and connect with everything about games. 
+        Built by gamers for gamers, our mission is to create a centralized space where users can browse game types, 
+        stay updated with the latest patch notes, watch gameplay, and engage with a vibrant community.
+      </p>
+      <p>
+        Whether you're a casual mobile gamer or a hardcore PC enthusiast, Gaming Hub offers tools to find, 
+        favorite, and learn about every game genre out there. We’re passionate about improving your gaming journey 
+        with simplicity and style.
+      </p>
+    </section>
+  </div>
+
+  <footer>
+    <p>2025 Gaming Hub. All rights reserved.</p>
+  </footer>
+
+  <button class="mode-toggle" onclick="toggleMode()">☀️</button>
+
+  <script>
+    // Dark/Light mode
+    window.onload = function() {
+      const mode = localStorage.getItem('mode');
+      if (mode === 'dark') {
+        document.body.classList.add('dark-mode');
+      } else {
+        document.body.classList.add('light-mode');
+      }
+      updateToggleIcon();
+    };
+
+    function toggleMode() {
+      document.body.classList.toggle('dark-mode');
+      document.body.classList.toggle('light-mode');
+      if (document.body.classList.contains('dark-mode')) {
+        localStorage.setItem('mode', 'dark');
+      } else {
+        localStorage.setItem('mode', 'light');
+      }
+      updateToggleIcon();
+    }
+
+    function updateToggleIcon() {
+      const btn = document.querySelector('.mode-toggle');
+      if (document.body.classList.contains('dark-mode')) {
+        btn.textContent = "☀️";
+      } else {
+        btn.textContent = "🌙";
+      }
+    }
+
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

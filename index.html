@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gaming Hub</title>
+  <style>
+    :root{
+      --bg-dark:#0f0f0f; --bg-light:#f9f9f9;
+      --text-dark:#fff; --text-light:#000;
+      --primary-color:#5f27cd; --accent-color:#34ffff;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Segoe UI',sans-serif;margin:0;transition:background .3s,color .3s}
+    body.dark-mode{background:var(--bg-dark);color:var(--text-dark)}
+    body.light-mode{background:var(--bg-light);color:var(--text-light)}
+
+    header{background:black;position:sticky;top:0;z-index:1000}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem}
+    .nav-links{display:flex;gap:2rem;list-style:none;margin:0;padding:0}
+    .nav-links a{color:white;text-decoration:none;font-weight:500;transition:color .3s}
+    .nav-links a:hover{color:#ff0000}
+    .nav-links a.active{color:var(--primary-color);font-weight:bold}
+    .menu-toggle{display:none;font-size:1.6rem;color:white;cursor:pointer}
+    @media (max-width:768px){
+      .nav-links{display:none;flex-direction:column;background:black;position:absolute;top:100%;right:0;width:220px;text-align:right;padding:1rem}
+      .nav-links.show{display:flex}
+      .menu-toggle{display:block}
+    }
+
+    /* HERO + SLIDESHOW */
+    .hero{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:white;overflow:hidden}
+    /* show a fallback background immediately (first slide) */
+    .hero.initial-bg{background-size:cover;background-position:center;background-repeat:no-repeat}
+    .slideshow{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    .slide{position:absolute;width:100%;height:100%;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease}
+    /* make first slide visible immediately (before animation starts) */
+    .slide:first-child{opacity:1}
+    /* animations only apply after we add .started */
+    .slideshow.started .slide{
+      animation: fade 20s infinite;
+    }
+    .slideshow.started .slide:nth-child(1){ animation-delay:0s; }
+    .slideshow.started .slide:nth-child(2){ animation-delay:5s; }
+    .slideshow.started .slide:nth-child(3){ animation-delay:10s; }
+    .slideshow.started .slide:nth-child(4){ animation-delay:15s; }
+
+    @keyframes fade {
+      0%,100% { opacity: 0; }
+      10%,40% { opacity: 1; }
+      50%,90% { opacity: 0; }
+    }
+
+    /* overlay above slides to make text readable */
+    .overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:1;pointer-events:none}
+    .hero-content{position:relative;z-index:2;padding:1rem}
+    .hero-content h1{font-size:3rem;margin:0 0 0.5rem 0;text-shadow:0 0 8px var(--accent-color)}
+    .hero-content p{font-size:1.2rem;margin:0}
+
+    /* Cards */
+    .game-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;padding:3rem 2rem}
+    .game-card{text-decoration:none;background:linear-gradient(135deg, rgba(52,255,255,0.1), rgba(255,255,255,0.03));border-radius:16px;padding:1.5rem;border:1px solid rgba(255,255,255,0.08);box-shadow:0 4px 15px rgba(0,0,0,0.25);color:inherit;transition:transform .25s,box-shadow .25s}
+    .game-card:hover{transform:translateY(-6px);box-shadow:0 8px 30px rgba(0,0,0,0.35)}
+    .game-card h3{color:var(--accent-color);margin:0 0 .5rem 0}
+
+    footer{text-align:center;padding:1rem;background:#222;color:white}
+
+    /* floating mode toggle */
+    .mode-toggle{position:fixed;bottom:20px;right:20px;width:50px;height:50px;border-radius:50%;border:none;background:var(--primary-color);color:white;font-size:1.2rem;cursor:pointer;z-index:2000;box-shadow:0 4px 15px rgba(0,0,0,.4)}
+    .mode-toggle:hover{transform:scale(1.05);transition:transform .15s}
+
+    /* small screens */
+    @media (max-width:600px){
+      .hero-content h1{font-size:1.8rem}
+      .hero{height:65vh}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><a href="index.html" style="color:var(--accent-color);font-weight:700;font-size:1.15rem;text-decoration:none">Gaming Hub</a></div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <span class="menu-toggle" aria-label="menu">&#9776;</span>
+    </nav>
+  </header>
+
+  <!-- hero: we set the hero's background to the first local image immediately -->
+  <section id="hero" class="hero initial-bg">
+    <div class="slideshow" id="slideshow">
+      <div class="slide" style="background-image:url('image/slide1.jpg')"></div>
+      <div class="slide" style="background-image:url('image/slide2.jpg')"></div>
+      <div class="slide" style="background-image:url('image/slide3.jpg')"></div>
+      <div class="slide" style="background-image:url('image/slide4.jpg')"></div>
+    </div>
+
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Welcome to Gaming Hub</h1>
+      <p>Your Gateway to the Gaming Universe</p>
+    </div>
+  </section>
+
+  <section class="game-section">
+    <a href="battle-royale.html" class="game-card"><h3>Battle Royale</h3><p>Includes Free Fire, PUBG, and more.</p></a>
+    <a href="multiplayer-shooter.html" class="game-card"><h3>Multiplayer Shooter</h3><p>Call of Duty Mobile, Warzone, and more.</p></a>
+    <a href="racing-sports.html" class="game-card"><h3>Racing & Sports</h3><p>Asphalt, FIFA Mobile, and more.</p></a>
+    <a href="game-types.html" class="game-card"><h3>More Games</h3><p>Creative, Action, Online & more.</p></a>
+  </section>
+
+  <footer><p>2025 Gaming Hub. All rights reserved.</p></footer>
+  <button class="mode-toggle" onclick="toggleMode()" aria-label="toggle mode">☀️</button>
+
+  <script>
+    // NAV MOBILE TOGGLE
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('show');
+    });
+
+    // DARK/LIGHT (persist)
+    function updateToggleIcon(){ document.querySelector('.mode-toggle').textContent = document.body.classList.contains('dark-mode') ? "☀️" : "🌙"; }
+    (function initMode(){
+      const mode = localStorage.getItem('mode');
+      document.body.classList.add(mode === 'dark' ? 'dark-mode' : 'light-mode');
+      updateToggleIcon();
+    })();
+    function toggleMode(){
+      document.body.classList.toggle('dark-mode');
+      document.body.classList.toggle('light-mode');
+      localStorage.setItem('mode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+      updateToggleIcon();
+    }
+
+    /* --- robust slideshow startup:
+       1) Set hero background to first image immediately (done via .initial-bg)
+       2) Preload slides (local images) then add 'started' to .slideshow so CSS animations begin.
+       3) Fallback: start animation after 2s even if some images fail to load.
+    */
+    (function startSlideshow(){
+      const slidePaths = [
+        'image/slide1.jpg',
+        'image/slide2.jpg',
+        'image/slide3.jpg',
+        'image/slide4.jpg'
+      ];
+      const hero = document.getElementById('hero');
+      // ensure hero shows first slide immediately (good if file exists)
+      hero.style.backgroundImage = `url('${slidePaths[0]}')`;
+      const slideshow = document.getElementById('slideshow');
+      const slides = slideshow.querySelectorAll('.slide');
+
+      let loadedCount = 0;
+      let hasStarted = false;
+      const startNow = () => {
+        if (hasStarted) return;
+        hasStarted = true;
+        // remove initial hero bg (optional) so slides are the visual source
+        hero.style.backgroundImage = '';
+        slideshow.classList.add('started');
+      };
+
+      slidePaths.forEach((src, idx) => {
+        const img = new Image();
+        img.src = src;
+        img.onload = () => {
+          loadedCount++;
+          // ensure first slide is visible once its image is ready
+          if (idx === 0){
+            slides[0].style.opacity = '1';
+            hero.style.backgroundImage = `url('${src}')`;
+          }
+          // when all loaded, start slideshow quickly
+          if (loadedCount === slidePaths.length) startNow();
+        };
+        img.onerror = () => {
+          // count error as "loaded" to avoid hang
+          loadedCount++;
+          console.warn('Failed to load slideshow image:', src);
+          if (loadedCount === slidePaths.length) startNow();
+        };
+      });
+
+      // fallback: if images are slow/blocked, start animation after 2 seconds
+      setTimeout(startNow, 2000);
+    })();
+  </script>
+</body>
+</html>
